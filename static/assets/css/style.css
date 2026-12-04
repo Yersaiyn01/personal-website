@@ -6,6 +6,7 @@
   --text: #1d232a;
   --muted: #55606b;
   --line: #e3e0d8;
+  --field-border: #7a756b;
   --accent: #0b6e74;
   --accent-ink: #ffffff;
   --accent-soft: #e3f1f1;
@@ -26,6 +27,7 @@
     --text: #e7e9ec;
     --muted: #a7b0ba;
     --line: #2c343d;
+    --field-border: #6b7682;
     --accent: #5cc8c8;
     --accent-ink: #0b1418;
     --accent-soft: #17343a;
@@ -139,9 +141,10 @@ mark.todo { background: var(--todo); color: inherit; padding: 0 0.2em; border-ra
   .menu-toggle[aria-expanded="true"] .menu-icon::before { transform: translateY(6px) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] .menu-icon::after { transform: translateY(-6px) rotate(-45deg); }
 
-  .lang { order: 3; width: 100%; padding-bottom: 0.6rem; }
+  /* Visual order = DOM order (brand, menu button, navigation, languages) so Tab order is logical (R-5). */
+  .site-nav { width: 100%; }
+  .lang { width: 100%; padding-bottom: 0.6rem; }
   .lang ul { width: max-content; }
-  .site-nav { order: 4; width: 100%; }
   /* Without JavaScript the menu stays visible; with JS it collapses. */
   .js .site-nav { display: none; }
   .js .site-header.menu-open .site-nav { display: block; padding-bottom: 0.75rem; }
@@ -223,9 +226,11 @@ mark.todo { background: var(--todo); color: inherit; padding: 0 0.2em; border-ra
 .field label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
 .field input, .field textarea {
   width: 100%; font: inherit; color: var(--text); background: var(--bg);
-  border: 1px solid var(--line); border-radius: 10px; padding: 0.65rem 0.8rem; min-height: 44px;
+  border: 1px solid var(--field-border); border-radius: 10px; padding: 0.65rem 0.8rem; min-height: 44px;
 }
 .field textarea { resize: vertical; }
+.contact-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.contact-form fieldset:disabled { opacity: 0.6; }
 .field [aria-invalid="true"] { border-color: #c0392b; box-shadow: 0 0 0 1px #c0392b; }
 .error { color: #b42318; font-size: 0.9rem; margin: 0.35rem 0 0; font-weight: 600; }
 @media (prefers-color-scheme: dark) { .error { color: #ff9b8f; } }

@@ -36,10 +36,23 @@ const ICONS = {
 };
 
 function externalLink(url, label, ui, cls = '') {
+  if (!/^https:\/\//.test(url)) throw new Error(`External link must use https:// — got "${url}"`);
   return `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}<span class="visually-hidden"> ${esc(ui.newTab)}</span>${ICONS.external}</a>`;
 }
 
 // ---------- layout ----------
+
+/** <head> markup shared by every generated page (normal pages, root page, 404 page). */
+function baseHead({ title, description, assets, extra = '', script = true }) {
+  return `<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${esc(title)}</title>${description ? `\n    <meta name="description" content="${esc(description)}">` : ''}
+    <meta name="color-scheme" content="light dark">${extra}
+    <link rel="icon" href="${assets}img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="${assets}css/style.css">${script ? `\n    <script src="${assets}js/main.js" defer></script>` : ''}
+  </head>`;
+}
 
 function head(ctx, title, description) {
   const { lang, site, pageId, all, assets } = ctx;
@@ -49,20 +62,12 @@ function head(ctx, title, description) {
     .map((code) => `<link rel="alternate" hreflang="${code}" href="${esc(`${base || '..'}/${code}/${file}`)}">`)
     .join('\n    ');
   const canonical = base ? `\n    <link rel="canonical" href="${esc(`${base}/${lang}/${file}`)}">` : '';
-  return `<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>${esc(title)}</title>
-    <meta name="description" content="${esc(description)}">
-    <meta name="color-scheme" content="light dark">
+  const extra = `
     <meta property="og:title" content="${esc(title)}">
     <meta property="og:description" content="${esc(description)}">
     <meta property="og:locale" content="${esc(all[lang].meta.code)}">${canonical}
-    ${alternates}
-    <link rel="icon" href="${assets}img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="${assets}css/style.css">
-    <script src="${assets}js/main.js" defer></script>
-  </head>`;
+    ${alternates}`;
+  return baseHead({ title, description, assets, extra });
 }
 
 function languageSwitcher(ctx) {
@@ -72,7 +77,7 @@ function languageSwitcher(ctx) {
     .map((code) => {
       const m = all[code].meta;
       const current = code === lang ? ' aria-current="true"' : '';
-      return `<li><a href="../${code}/${file}" hreflang="${code}" lang="${code}" data-lang="${code}"${current}><abbr title="${esc(m.label)}">${esc(m.short)}</abbr></a></li>`;
+      return `<li><a href="../${code}/${file}" hreflang="${code}" lang="${code}" data-lang="${code}"${current} aria-label="${esc(m.label)}"><abbr title="${esc(m.label)}">${esc(m.short)}</abbr></a></li>`;
     })
     .join('');
   return `<nav class="lang" aria-label="${esc(all[lang].ui.languages)}"><ul>${items}</ul></nav>`;
@@ -241,9 +246,10 @@ export const pages = {
     const { t, site } = ctx;
     const p = t.pages.contact;
     const f = p.form;
-    const emailHref = isTodo(site.email) ? '#' : `mailto:${site.email}`;
+    const hasEmail = !isTodo(site.email);
+    const emailHref = hasEmail ? `mailto:${site.email}` : '#';
     const links = `<ul class="contact-links">
-          <li><a href="${esc(site.github)}" target="_blank" rel="noopener noreferrer">${ICONS.github}<span>${txt(p.githubLabel)}: github.com/${esc(site.github.split('/').pop())}</span><span class="visually-hidden"> ${esc(t.ui.newTab)}</span></a></li>
+          <li>${externalLink(site.github, `${ICONS.github}<span>${txt(p.githubLabel)}: github.com/${esc(site.github.split('/').pop())}</span>`, t.ui)}</li>
           <li><a href="${esc(emailHref)}">${ICONS.mail}<span>${txt(p.emailLabel)}: ${txt(site.email)}</span></a></li>
         </ul>`;
     const field = (id, type, label, extra = '') => `
@@ -256,16 +262,18 @@ export const pages = {
             }
             <p class="error" id="${id}-error" hidden></p>
           </div>`;
-    const form = `<form class="contact-form" id="contact-form" action="${esc(emailHref)}" method="post" enctype="text/plain" novalidate
-          data-to="${esc(isTodo(site.email) ? '' : site.email)}" data-subject="${esc(f.subject)}"
+    const form = `<form class="contact-form" id="contact-form"${hasEmail ? ` action="${esc(emailHref)}" method="post" enctype="text/plain"` : ''}
+          data-to="${esc(hasEmail ? site.email : '')}" data-subject="${esc(f.subject)}"
           data-msg-name="${esc(f.nameRequired)}" data-msg-email="${esc(f.emailInvalid)}" data-msg-message="${esc(f.messageShort)}"
           data-msg-summary="${esc(f.summaryError)}" data-msg-ready="${esc(f.ready)}">
           <p class="hint" id="form-hint">${txt(f.hint)}</p>
+          <fieldset${hasEmail ? '' : ' disabled'}>
           ${field('name', 'text', f.name, ' autocomplete="name"')}
           ${field('email', 'email', f.email, ' autocomplete="email" inputmode="email"')}
           ${field('message', 'textarea', f.message)}
           <p class="form-status" role="status" aria-live="polite"></p>
           <button class="button primary" type="submit">${txt(f.submit)}</button>
+          </fieldset>
         </form>`;
     const privacy = p.privacy.map((x) => `<p>${txt(x)}</p>`).join('\n        ');
     return [
@@ -299,17 +307,12 @@ export function rootPage(site, all) {
     .join('\n        ');
   return `<!DOCTYPE html>
 <html lang="${esc(site.defaultLanguage)}">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>${esc(site.name)}</title>
-    <meta name="description" content="${esc(t.pages.home.description)}">
-    <meta name="color-scheme" content="light dark">
-    ${site.languages.map((c) => `<link rel="alternate" hreflang="${c}" href="${c}/index.html">`).join('\n    ')}
-    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <script src="assets/js/main.js" defer></script>
-  </head>
+  ${baseHead({
+    title: site.name,
+    description: t.pages.home.description,
+    assets: 'assets/',
+    extra: '\n    ' + site.languages.map((c) => `<link rel="alternate" hreflang="${c}" href="${c}/index.html">`).join('\n    '),
+  })}
   <body data-root="true">
     <main id="main" class="wrap root">
       <span class="monogram big" aria-hidden="true">${esc(site.initials)}</span>
@@ -334,15 +337,12 @@ export function notFoundPage(site, all) {
     .join('\n      ');
   return `<!DOCTYPE html>
 <html lang="${esc(site.defaultLanguage)}">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>404 — ${site.languages.map((c) => esc(all[c].notFound.title)).join(' / ')}</title>
-    <meta name="robots" content="noindex">
-    <meta name="color-scheme" content="light dark">
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/style.css">
-  </head>
+  ${baseHead({
+    title: `404 — ${site.languages.map((c) => all[c].notFound.title).join(' / ')}`,
+    assets: '/assets/',
+    extra: '\n    <meta name="robots" content="noindex">',
+    script: false,
+  })}
   <body>
     <main id="main" class="wrap root">
       <span class="monogram big" aria-hidden="true">404</span>

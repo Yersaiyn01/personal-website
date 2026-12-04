@@ -51,6 +51,7 @@ dist/  (index.html, 404.html, kk/, ru/, en/, assets/, .htaccess)  → upload to 
 | [docs/01-requirements.md](docs/01-requirements.md) | T1 Requirements, user stories, backlog, iterations |
 | [docs/02-content-privacy.md](docs/02-content-privacy.md) | T2 Content inventory, privacy classification, ethics |
 | [docs/03-design.md](docs/03-design.md) + [docs/diagrams](docs/diagrams) + [docs/wireframes](docs/wireframes) | T3 Sitemap, wireframes, UML, architecture, design decisions |
+| [docs/04-implementation.md](docs/04-implementation.md) | T4 Vibe-coded implementation, initial prompt, inspection |
 | [docs/05-i18n.md](docs/05-i18n.md) | T5 Three-language experience |
 | [docs/06-testing.md](docs/06-testing.md) | T6 Traceability, tests, security review |
 | [docs/07-ai-workflow.md](docs/07-ai-workflow.md) | T7 AI workflow and agentic code review |

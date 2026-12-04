@@ -31,7 +31,7 @@ Node.js ≥ 18. There are **no dependencies**; do not add npm packages, CSS fram
 - Pages must work without JavaScript; JS is progressive enhancement.
 - One `h1` per page, no skipped heading levels, labels for all fields, alt text for every image (AT-07).
 - External links: `target="_blank" rel="noopener noreferrer"` and HTTPS only (AT-11).
-- Colours: keep contrast ≥ 4.5:1 in both themes (AT-19).
+- Colours: text contrast ≥ 4.5:1 and form-field borders ≥ 3:1 in both themes (AT-19).
 - Commit messages: imperative mood, explain *why*; reference IDs (FR-07, AT-19…).
 
 ## Content and privacy rules (must follow)

@@ -1,0 +1,89 @@
+
+> yersaiyn-personal-website@1.0.0 test
+> node src/build.mjs && node tests/check.mjs
+
+Built 18 pages + index.html + 404.html into dist/ (141.0 KB total)
+
+⚠  59 TODO fields still need real content (highlighted in yellow on the pages):
+   - site.email
+   - site.baseUrl
+   - kk.pages.education.timeline.0.items.0.value
+   - kk.pages.education.timeline.1.period
+   - kk.pages.education.timeline.1.title
+   - kk.pages.education.timeline.1.items.0.value
+   - kk.pages.education.timeline.1.items.1.value
+   - kk.pages.activities.interests.0.title
+   - kk.pages.activities.interests.0.text
+   - kk.pages.activities.interests.1.title
+   - kk.pages.activities.interests.1.text
+   - kk.pages.activities.achievements.0.title
+   - kk.pages.activities.achievements.0.text
+   - kk.pages.activities.extra.0.title
+   - kk.pages.activities.extra.0.text
+   - kk.pages.plans.items.0.title
+   - kk.pages.plans.items.0.text
+   - kk.pages.plans.items.1.title
+   - kk.pages.plans.items.1.text
+   - kk.pages.plans.items.2.title
+   - kk.pages.plans.items.2.text
+   - ru.pages.education.timeline.0.items.0.value
+   - ru.pages.education.timeline.1.period
+   - ru.pages.education.timeline.1.title
+   - ru.pages.education.timeline.1.items.0.value
+   - ru.pages.education.timeline.1.items.1.value
+   - ru.pages.activities.interests.0.title
+   - ru.pages.activities.interests.0.text
+   - ru.pages.activities.interests.1.title
+   - ru.pages.activities.interests.1.text
+   - ru.pages.activities.achievements.0.title
+   - ru.pages.activities.achievements.0.text
+   - ru.pages.activities.extra.0.title
+   - ru.pages.activities.extra.0.text
+   - ru.pages.plans.items.0.title
+   - ru.pages.plans.items.0.text
+   - ru.pages.plans.items.1.title
+   - ru.pages.plans.items.1.text
+   - ru.pages.plans.items.2.title
+   - ru.pages.plans.items.2.text
+   - en.pages.education.timeline.0.items.0.value
+   - en.pages.education.timeline.1.period
+   - en.pages.education.timeline.1.title
+   - en.pages.education.timeline.1.items.0.value
+   - en.pages.education.timeline.1.items.1.value
+   - en.pages.activities.interests.0.title
+   - en.pages.activities.interests.0.text
+   - en.pages.activities.interests.1.title
+   - en.pages.activities.interests.1.text
+   - en.pages.activities.achievements.0.title
+   - en.pages.activities.achievements.0.text
+   - en.pages.activities.extra.0.title
+   - en.pages.activities.extra.0.text
+   - en.pages.plans.items.0.title
+   - en.pages.plans.items.0.text
+   - en.pages.plans.items.1.title
+   - en.pages.plans.items.1.text
+   - en.pages.plans.items.2.title
+   - en.pages.plans.items.2.text
+   note: 60 TODO markers in built pages
+PASS  AT-01  Three language files have identical structure (keys and list lengths)
+PASS  AT-02  No empty strings and no untranslated copies of English text in kk/ru
+PASS  AT-03  Kazakh pages contain Kazakh-specific letters (UTF-8 intact)
+PASS  AT-04  Every language has all six pages, plus root index.html and 404.html
+PASS  AT-05  Correct lang attribute, UTF-8, viewport, title and description on every page
+PASS  AT-06  Page titles are unique within each language
+PASS  AT-07  Accessibility basics: one h1, skip link, main landmark, alt text, labelled form fields
+PASS  AT-08  Navigation: same six links on every page and the current page is marked
+PASS  AT-09  Language switcher on every page opens the SAME page in kk, ru and en
+PASS  AT-10  All internal links and #anchors resolve to existing files/ids
+PASS  AT-11  External links open safely (target=_blank has rel="noopener noreferrer") and use HTTPS
+PASS  AT-12  Contact form: required fields, localized validation messages, no server action
+PASS  AT-13  Privacy statement present on every contact page and linked from every footer
+PASS  AT-14  404 page links to the home page in all three languages
+PASS  AT-15  No private identifiers in the built site (student ID, phone, personal addresses)
+PASS  AT-16  No secrets committed (keys, passwords, private keys, FTP credentials)
+PASS  AT-17  JavaScript never writes HTML from input (no innerHTML/eval/document.write)
+PASS  AT-18  Performance budget: every HTML page ≤ 100 KB, CSS+JS ≤ 40 KB, no third-party requests
+PASS  AT-19  Colour contrast: text ≥ 4.5:1, field borders ≥ 3:1 (light and dark theme)
+PASS  AT-20  TODO placeholders (warning only; use --release to enforce)
+
+20/20 checks passed.

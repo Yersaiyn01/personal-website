@@ -20,8 +20,8 @@ Source: `docs/diagrams/sitemap.mmd` (Mermaid).
 
 Low-fidelity wireframes: `docs/wireframes/desktop.svg` and `docs/wireframes/mobile.svg`.
 
-- **Desktop (≥ 900 px):** top bar with monogram + name, horizontal navigation, language switcher on the right; hero area with eyebrow, `h1`, lead and buttons; content as a 3-column card grid; footer with links.
-- **Mobile (< 900 px):** top bar with menu button (☰ / ✕, `aria-expanded`); language switcher always visible under the bar (not hidden in the menu, so the visitor never has to look for it); cards in one column; 44 px tap targets.
+- **Desktop (≥ 1100 px):** top bar with monogram + name, horizontal navigation, language switcher on the right; hero area with eyebrow, `h1`, lead and buttons; content as a 3-column card grid; footer with links.
+- **Tablet and mobile (< 1100 px):** top bar with menu button (☰ / ✕, `aria-expanded`); the opened menu appears under the bar, followed by the language switcher, which is always visible (not hidden in the menu, so the visitor never has to look for it); cards in one column on phones; 44 px tap targets. The breakpoint was raised from 900 px to 1100 px after test MT-11 (longer Kazakh labels). Visual order equals DOM order so keyboard Tab order is logical (review finding R-5).
 
 ## 3. UML
 
@@ -46,12 +46,12 @@ static/ (css, js, img, .htaccess) ┘                 ▲
 
 - **Content** is separated from presentation: all words are in three JSON files with identical structure; templates contain no language-specific text.
 - **Build** (`npm run build`, Node.js ≥ 18, no dependencies) produces 18 pages (6 pages × 3 languages) + root page + 404 page.
-- **Runtime JavaScript** (`static/js/main.js`, ~3 KB) is progressive enhancement only: menu toggle, remembering the language, form validation, reveal animation. Every page is readable and navigable with JavaScript disabled.
+- **Runtime JavaScript** (`static/assets/js/main.js`, ~4 KB) is progressive enhancement only: menu toggle, remembering the language, form validation, reveal animation. Every page is readable and navigable with JavaScript disabled.
 - **Styling:** one hand-written stylesheet with CSS custom properties, Grid/Flexbox, a dark-mode palette via `prefers-color-scheme`, and animations disabled under `prefers-reduced-motion`.
 
 ## 5. Page / component structure
 
-Every page = `layout` (head + skip link + header + main + footer) + page-specific sections built from small template functions: `hero`, `cardGrid`, `factList`, `timeline`, `contactForm`. All text passes through `escapeHtml()` so content cannot inject markup.
+Every page = `layout` (shared `baseHead()` + skip link + header + main + footer; the root and 404 pages reuse the same `baseHead()`) + page-specific sections built from small template functions: `hero`, `cardGrid`, `factList`, `timeline`, `contactForm`. All text passes through `escapeHtml()` so content cannot inject markup.
 
 ## 6. Navigation
 

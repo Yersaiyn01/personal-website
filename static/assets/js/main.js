@@ -79,6 +79,8 @@
   // ----- Contact form validation and mailto hand-off (FR-09, AC-07, AC-08).
   var form = document.getElementById('contact-form');
   if (form) {
+    // Native validation stays on without JS; with JS we show localized inline messages instead (R-6).
+    form.noValidate = true;
     var status = form.querySelector('.form-status');
     var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -122,8 +124,9 @@
       }
       var to = form.dataset.to;
       var text = fields[2].value.trim() + '\n\n— ' + fields[0].value.trim() + ' <' + fields[1].value.trim() + '>';
+      if (!to) return; // no contact address configured: never claim the mail app is opening (R-1)
       status.textContent = form.dataset.msgReady;
-      if (to) {
+      {
         window.location.href = 'mailto:' + encodeURIComponent(to).replace('%40', '@') +
           '?subject=' + encodeURIComponent(form.dataset.subject) +
           '&body=' + encodeURIComponent(text);

@@ -61,7 +61,8 @@ test('AT-02', 'No empty strings and no untranslated copies of English text in kk
   };
   const en = flat(all.en, '');
   // Values that are legitimately identical in every language.
-  const sameOk = /\.(url|tech|name|h1|page|period)$|^\.meta|^\.ui\.repository$/;
+  // Kept narrow on purpose (review finding R-3): only fields that are proper names or codes.
+  const sameOk = /\.(url|tech|page|period)$|^\.meta|^\.pages\.home\.h1$|\.projects\.\d+\.name$/;
   for (const lang of ['kk', 'ru']) {
     const f = flat(all[lang], '');
     for (const [k, v] of Object.entries(f)) {
@@ -168,8 +169,10 @@ test('AT-10', 'All internal links and #anchors resolve to existing files/ids', (
 test('AT-11', 'External links open safely (target=_blank has rel="noopener noreferrer") and use HTTPS', (fail) => {
   for (const [p, h] of Object.entries(html)) {
     for (const a of h.match(/<a\b[^>]*>/g) || []) {
-      if (a.includes('target="_blank"') && !a.includes('rel="noopener noreferrer"')) fail(`${p}: unsafe ${a}`);
       const href = a.match(/href="([^"]+)"/)?.[1] || '';
+      if (a.includes('target="_blank"') && !a.includes('rel="noopener noreferrer"')) fail(`${p}: unsafe ${a}`);
+      if (a.includes('target="_blank"') && !href.startsWith('https://')) fail(`${p}: external link is not https: ${href}`);
+      if (/^\s*(javascript|data|vbscript):/i.test(href)) fail(`${p}: dangerous URL scheme ${href}`);
       if (href.startsWith('http://')) fail(`${p}: non-HTTPS link ${href}`);
     }
   }
@@ -181,7 +184,11 @@ test('AT-12', 'Contact form: required fields, localized validation messages, no 
     const f = all[lang].pages.contact.form;
     const form = h.match(/<form[\s\S]*?<\/form>/)?.[0] || '';
     if (!form) return fail(`${lang}: no form`);
-    if (/action="(?!mailto:|#)/.test(form)) fail(`${lang}: form posts to a server`);
+    // Either a mailto: action, or no action at all with the fields disabled (contact address not configured yet). R-1.
+    const action = form.match(/\baction="([^"]*)"/)?.[1];
+    if (action !== undefined && !action.startsWith('mailto:')) fail(`${lang}: form action "${action}" would send data to the server`);
+    if (action === undefined && !/<fieldset disabled>/.test(form)) fail(`${lang}: form without mailto action is not disabled`);
+    if (/\bnovalidate\b/.test(form)) fail(`${lang}: novalidate in markup disables validation without JS`);
     if (/method="get"/i.test(form)) fail(`${lang}: GET would leak data into URLs`);
     for (const key of ['nameRequired', 'emailInvalid', 'messageShort']) {
       const esc = f[key].replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -238,7 +245,7 @@ test('AT-18', 'Performance budget: every HTML page ≤ 100 KB, CSS+JS ≤ 40 KB,
   if (assets > 40 * 1024) fail(`CSS+JS = ${assets} bytes`);
 });
 
-test('AT-19', 'Colour contrast of main text/background pairs ≥ 4.5:1 (light and dark theme)', (fail) => {
+test('AT-19', 'Colour contrast: text ≥ 4.5:1, field borders ≥ 3:1 (light and dark theme)', (fail) => {
   const css = readFileSync(join(ROOT, 'static/assets/css/style.css'), 'utf8');
   const blocks = [css.match(/:root \{([\s\S]*?)\}/)[1], css.match(/prefers-color-scheme: dark\) \{\s*:root \{([\s\S]*?)\}/)[1]];
   const lum = (hex) => {
@@ -255,6 +262,11 @@ test('AT-19', 'Colour contrast of main text/background pairs ≥ 4.5:1 (light an
     for (const [fg, bg] of pairs) {
       const r = ratio(v[fg], v[bg]);
       if (r < 4.5) fail(`${theme}: --${fg} on --${bg} = ${r.toFixed(2)}:1`);
+    }
+    // Non-text contrast (WCAG 1.4.11): form field borders ≥ 3:1 against both backgrounds (R-4).
+    for (const bg of ['bg', 'surface']) {
+      const r = ratio(v['field-border'], v[bg]);
+      if (r < 3) fail(`${theme}: --field-border on --${bg} = ${r.toFixed(2)}:1 (needs 3:1)`);
     }
   });
 });
