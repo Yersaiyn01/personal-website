@@ -122,7 +122,7 @@ mark.todo { background: var(--todo); color: inherit; padding: 0 0.2em; border-ra
 
 .menu-toggle { display: none; }
 
-@media (max-width: 899px) {
+@media (max-width: 1099px) {
   .menu-toggle {
     display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem;
     border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); cursor: pointer;
