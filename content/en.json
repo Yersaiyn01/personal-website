@@ -1,0 +1,199 @@
+{
+  "meta": { "code": "en", "short": "ENG", "label": "English" },
+  "ui": {
+    "skip": "Skip to content",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "languages": "Choose language",
+    "mainNav": "Main navigation",
+    "nav": {
+      "home": "Home",
+      "education": "Education",
+      "learning": "Learning",
+      "activities": "Activities",
+      "plans": "Plans",
+      "contact": "Contact"
+    },
+    "newTab": "(opens in a new tab)",
+    "repository": "Repository",
+    "technologies": "Technologies",
+    "role": "My role",
+    "footerNote": "No cookies, no analytics. Built with a documented AI-assisted workflow.",
+    "privacy": "Privacy statement",
+    "rootTitle": "Choose a language",
+    "rootLead": "This site is available in Kazakh, Russian and English."
+  },
+  "pages": {
+    "home": {
+      "title": "Yersaiyn Maralbekuly — student at KBTU",
+      "description": "Personal website of Yersaiyn Maralbekuly, third-year student at Kazakh-British Technical University: education, projects and plans.",
+      "eyebrow": "Personal website",
+      "h1": "Yersaiyn Maralbekuly",
+      "lead": "I am a third-year student at Kazakh-British Technical University (KBTU) in Almaty. I build web services, data tools and small machine-learning systems, and I care about making them secure and easy to test.",
+      "ctaPrimary": "See my projects",
+      "ctaSecondary": "Contact me",
+      "factsTitle": "In short",
+      "facts": [
+        { "label": "University", "value": "KBTU, since 2024" },
+        { "label": "Now", "value": "3rd year, autumn semester 2026" },
+        { "label": "Focus", "value": "Software engineering, security, machine learning" },
+        { "label": "Languages", "value": "Kazakh, Russian, English" }
+      ],
+      "highlightsTitle": "Where to start",
+      "highlights": [
+        { "title": "Education", "text": "KBTU, my major and my school.", "page": "education" },
+        { "title": "Learning portfolio", "text": "Subjects I study and projects with code.", "page": "learning" },
+        { "title": "Activities", "text": "Interests, achievements and life outside classes.", "page": "activities" },
+        { "title": "Plans", "text": "What I want to learn and build next.", "page": "plans" }
+      ]
+    },
+    "education": {
+      "title": "Education — Yersaiyn Maralbekuly",
+      "description": "Education of Yersaiyn Maralbekuly: Kazakh-British Technical University (KBTU) and previous high school.",
+      "eyebrow": "Education",
+      "h1": "Where I study",
+      "lead": "My path from school to a technical university in Almaty.",
+      "timeline": [
+        {
+          "period": "2024 — 2028 (expected)",
+          "title": "Kazakh-British Technical University (KBTU), Almaty",
+          "items": [
+            { "label": "Major", "value": "TODO: official name of your programme (e.g. Information Systems)" },
+            { "label": "Year of study", "value": "3rd year (5th semester, autumn 2026)" }
+          ]
+        },
+        {
+          "period": "TODO: years at school",
+          "title": "TODO: name of your high school",
+          "items": [
+            { "label": "City", "value": "TODO: city" },
+            { "label": "What I took from school", "value": "TODO: one sentence (e.g. a class profile or a subject you liked)" }
+          ]
+        }
+      ]
+    },
+    "learning": {
+      "title": "Learning portfolio — Yersaiyn Maralbekuly",
+      "description": "Subjects studied at KBTU and public projects of Yersaiyn Maralbekuly: machine learning, software engineering, information systems.",
+      "eyebrow": "Learning portfolio",
+      "h1": "What I study and build",
+      "lead": "Subjects of my current semester with what I actually did in them, and projects whose code I can share.",
+      "subjectsTitle": "Subjects — autumn 2026",
+      "subjects": [
+        { "name": "Software Engineering", "term": "Autumn 2026", "text": "Requirements, UML class and sequence diagrams (PlantUML), unit testing and AI-assisted development; I built the Smart Campus room-availability checker with automated tests." },
+        { "name": "Machine Learning", "term": "Autumn 2026", "text": "Practical tasks in Jupyter with scikit-learn on the Iris, AI4I 2020 and German Credit datasets; later I packaged a model as a FastAPI service with Docker and MLflow." },
+        { "name": "Cyber Security", "term": "Autumn 2026", "text": "Laboratory work on security fundamentals; I apply it in my projects through HTTPS, input validation and careful handling of secrets." },
+        { "name": "Basics of Information Systems", "term": "Autumn 2026", "text": "Information-systems concepts and the team project Sauda, an online shop with Django REST Framework, PostgreSQL and Angular." },
+        { "name": "Business Information Systems (FBIS)", "term": "Autumn 2026", "text": "Business case analysis (competitive forces, value chain) and a business-intelligence report generated with Python, a CSV dataset and an Excel workbook." },
+        { "name": "Abai Studies", "term": "Autumn 2026", "text": "The works and ideas of Abai Kunanbayuly, studied in Kazakh, including pair work." }
+      ],
+      "projectsTitle": "Projects",
+      "projects": [
+        {
+          "name": "German Credit ML System",
+          "tech": "Python, scikit-learn, FastAPI, Streamlit, MLflow, Docker Compose",
+          "role": "Individual coursework",
+          "text": "A credit-risk classifier served through a FastAPI prediction API with a Streamlit form. Experiments and model versions are tracked in MLflow. Age and the combined personal-status/sex field are excluded from the features.",
+          "url": "https://github.com/Yersaiyn01/MLP6"
+        },
+        {
+          "name": "Smart Campus room checker",
+          "tech": "Python, Tkinter, unittest",
+          "role": "Software Engineering practice (team workflow)",
+          "text": "A desktop app that checks whether a campus room is free for a time slot and has the required equipment and capacity. Logic and UI are covered by unit tests.",
+          "url": "https://github.com/Yersaiyn01/practice13-smart-campus"
+        },
+        {
+          "name": "Sauda — online shop",
+          "tech": "Django, Django REST Framework, PostgreSQL, Angular 19, JWT",
+          "role": "Architecture and security, in a team of five students",
+          "text": "Customers browse products, use a cart and promo codes and place orders; staff manage products and orders in an admin panel. Private endpoints require a JWT access token.",
+          "url": ""
+        },
+        {
+          "name": "Business-intelligence report",
+          "tech": "Python, CSV, Excel",
+          "role": "Individual coursework (FBIS)",
+          "text": "Scripts that build a dataset, an Excel workbook with charts and a PDF report, so the whole report can be regenerated with one command.",
+          "url": ""
+        },
+        {
+          "name": "This website",
+          "tech": "HTML, CSS, JavaScript, Node.js build script",
+          "role": "Individual project (TSIS #01)",
+          "text": "A static three-language site generated from one content file per language, with automated checks for translations, links, accessibility basics and privacy.",
+          "url": ""
+        }
+      ]
+    },
+    "activities": {
+      "title": "Activities — Yersaiyn Maralbekuly",
+      "description": "Interests, achievements and extracurricular activities of Yersaiyn Maralbekuly.",
+      "eyebrow": "Activities",
+      "h1": "Beyond the classroom",
+      "lead": "What I do when I am not working on assignments.",
+      "interestsTitle": "Interests and hobbies",
+      "interests": [
+        { "title": "TODO: hobby 1", "text": "TODO: one sentence about it" },
+        { "title": "TODO: hobby 2", "text": "TODO: one sentence about it" }
+      ],
+      "achievementsTitle": "Achievements",
+      "achievements": [
+        { "title": "TODO: achievement (olympiad, hackathon, certificate, scholarship…)", "text": "TODO: year and one sentence" }
+      ],
+      "extraTitle": "Extracurricular activities",
+      "extra": [
+        { "title": "TODO: club, volunteering, sport or student organisation", "text": "TODO: your role and one sentence" }
+      ]
+    },
+    "plans": {
+      "title": "Plans — Yersaiyn Maralbekuly",
+      "description": "Future study and career plans of Yersaiyn Maralbekuly.",
+      "eyebrow": "Plans",
+      "h1": "What comes next",
+      "lead": "My plans for the rest of my studies and after graduation.",
+      "items": [
+        { "period": "2026 — 2027", "title": "TODO: short-term goal", "text": "TODO: e.g. an internship, a course, a project" },
+        { "period": "2028", "title": "TODO: graduation goal", "text": "TODO: e.g. diploma project topic" },
+        { "period": "After KBTU", "title": "TODO: career or master's plan", "text": "TODO: one or two sentences" }
+      ]
+    },
+    "contact": {
+      "title": "Contact — Yersaiyn Maralbekuly",
+      "description": "How to contact Yersaiyn Maralbekuly, and how this website treats your data.",
+      "eyebrow": "Contact",
+      "h1": "Get in touch",
+      "lead": "Write about projects, internships or study questions. I usually reply within a few days.",
+      "linksTitle": "Links",
+      "githubLabel": "GitHub profile",
+      "emailLabel": "E-mail",
+      "formTitle": "Send a message",
+      "form": {
+        "name": "Your name",
+        "email": "Your e-mail",
+        "message": "Message",
+        "submit": "Open in my mail app",
+        "hint": "The message is not sent to this website. Your own mail app opens with the text filled in, and you decide whether to send it.",
+        "subject": "Message from the personal website",
+        "nameRequired": "Please enter your name.",
+        "emailInvalid": "Please enter a valid e-mail address, for example name@example.com.",
+        "messageShort": "Please write at least 10 characters.",
+        "summaryError": "Please correct the highlighted fields.",
+        "ready": "Your mail app should open now. If nothing happens, write to the address shown above."
+      },
+      "privacyTitle": "Privacy statement",
+      "privacy": [
+        "This website does not use cookies, analytics or advertising trackers of its own, and it does not store messages.",
+        "Your browser remembers only the language you chose (in localStorage), so that the site opens in the same language next time. You can delete it by clearing site data.",
+        "The free hosting provider (InfinityFree) may keep standard server logs such as IP addresses; see its own privacy policy.",
+        "I do not publish my phone number, address, student ID, grades or documents here."
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "h1": "Page not found",
+    "text": "This page does not exist or has moved.",
+    "home": "Go to the home page"
+  }
+}

@@ -1,0 +1,30 @@
+# InfinityFree / Apache configuration for the personal website.
+# Force HTTPS (InfinityFree provides a free SSL certificate for the subdomain).
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Localized error page for missing URLs.
+ErrorDocument 404 /404.html
+
+# Correct character set for Kazakh and Russian text.
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .svg
+
+# No directory listings.
+Options -Indexes
+
+# Security headers (ignored silently if mod_headers is unavailable).
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action mailto:; base-uri 'self'; frame-ancestors 'none'"
+</IfModule>
+
+# Do not serve hidden/source files if they are uploaded by mistake.
+<FilesMatch "^\.(?!htaccess$)|\.(md|json|mjs|map|bak|zip)$">
+  Require all denied
+</FilesMatch>
