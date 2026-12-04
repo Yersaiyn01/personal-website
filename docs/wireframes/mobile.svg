@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="560" viewBox="0 0 420 560" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <rect x="1" y="1" width="418" height="558" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="12" y="20" font-weight="bold">Mobile 360–420 px</text>
+  <g>
+    <rect x="20" y="32" width="180" height="510" fill="#fff" stroke="#333" rx="14"/>
+    <text x="30" y="52" font-size="10">Menu closed</text>
+    <rect x="30" y="60" width="160" height="34" fill="#eee" stroke="#666"/>
+    <text x="36" y="81" font-size="11">[M] Name</text><rect x="150" y="66" width="32" height="22" fill="#fff" stroke="#666"/><text x="155" y="81" font-size="10">☰</text>
+    <rect x="30" y="100" width="160" height="20" fill="#fff" stroke="#999"/><text x="36" y="114" font-size="10">ҚАЗ | РУС | ENG</text>
+    <text x="36" y="146" font-size="16" font-weight="bold">H1 title</text>
+    <text x="36" y="166" font-size="10">Lead paragraph</text>
+    <rect x="36" y="176" width="148" height="18" fill="#ccc"/><text x="40" y="189" font-size="10">Primary button</text>
+    <g fill="#fff" stroke="#666"><rect x="30" y="206" width="160" height="80"/><rect x="30" y="296" width="160" height="80"/><rect x="30" y="386" width="160" height="80"/></g>
+    <text x="38" y="226" font-size="11">Card (1 column)</text><text x="38" y="316" font-size="11">Card</text><text x="38" y="406" font-size="11">Card</text>
+    <rect x="30" y="480" width="160" height="50" fill="#eee" stroke="#666"/><text x="36" y="508" font-size="10">Footer (stacked)</text>
+  </g>
+  <g>
+    <rect x="220" y="32" width="180" height="510" fill="#fff" stroke="#333" rx="14"/>
+    <text x="230" y="52" font-size="10">Menu open (aria-expanded=true)</text>
+    <rect x="230" y="60" width="160" height="34" fill="#eee" stroke="#666"/>
+    <text x="236" y="81" font-size="11">[M] Name</text><rect x="350" y="66" width="32" height="22" fill="#fff" stroke="#666"/><text x="357" y="81" font-size="10">✕</text>
+    <rect x="230" y="96" width="160" height="200" fill="#f6f6f6" stroke="#666"/>
+    <g font-size="11"><text x="242" y="120">Home</text><text x="242" y="148">Education</text><text x="242" y="176">Learning</text><text x="242" y="204">Activities</text><text x="242" y="232">Plans</text><text x="242" y="260">Contact</text></g>
+    <text x="242" y="286" font-size="10">(44 px tap targets)</text>
+    <text x="236" y="330" font-size="10">Page content below …</text>
+  </g>
+</svg>

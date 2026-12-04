@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant S as InfinityFree (static files)
+    participant LS as localStorage
+    V->>B: Opens https://<subdomain>/
+    B->>S: GET /index.html
+    S-->>B: Root page (links to /kk/, /ru/, /en/)
+    B->>LS: read "lang"
+    alt saved language exists
+        LS-->>B: "ru"
+    else nothing saved
+        B->>B: use navigator.languages (kk / ru, otherwise en)
+    end
+    B->>S: GET /ru/index.html
+    S-->>B: Russian home page (lang="ru")
+    V->>B: Opens "Образование"
+    B->>S: GET /ru/education.html
+    V->>B: Clicks "ҚАЗ" in language switcher
+    B->>LS: save "kk"
+    B->>S: GET /kk/education.html (same page, other language)
+    S-->>B: Kazakh Education page (lang="kk")

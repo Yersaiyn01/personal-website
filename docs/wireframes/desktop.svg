@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="460" viewBox="0 0 640 460" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <rect x="1" y="1" width="638" height="458" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="12" y="20" font-weight="bold">Desktop ≥ 900 px — every page</text>
+  <rect x="20" y="32" width="600" height="44" fill="#eee" stroke="#666"/>
+  <text x="32" y="59">[Monogram] Name</text>
+  <text x="200" y="59">Home · Education · Learning · Activities · Plans · Contact</text>
+  <rect x="520" y="44" width="88" height="22" fill="#fff" stroke="#666"/><text x="526" y="59">ҚАЗ | РУС | ENG</text>
+  <rect x="20" y="88" width="600" height="110" fill="#f6f6f6" stroke="#666"/>
+  <text x="36" y="112" font-size="11">Eyebrow: page section</text>
+  <text x="36" y="140" font-size="22" font-weight="bold">H1 page title</text>
+  <text x="36" y="166">Lead paragraph (1–2 sentences)</text>
+  <rect x="36" y="176" width="110" height="16" fill="#ccc"/><rect x="156" y="176" width="110" height="16" fill="#fff" stroke="#999"/>
+  <text x="40" y="188" font-size="10">Primary button</text><text x="160" y="188" font-size="10">Secondary</text>
+  <g fill="#fff" stroke="#666">
+    <rect x="20" y="212" width="190" height="120"/><rect x="225" y="212" width="190" height="120"/><rect x="430" y="212" width="190" height="120"/>
+    <rect x="20" y="344" width="190" height="56"/><rect x="225" y="344" width="190" height="56"/><rect x="430" y="344" width="190" height="56"/>
+  </g>
+  <text x="32" y="234">Card: title</text><text x="32" y="252" font-size="10">meta (semester / tech)</text><text x="32" y="270" font-size="10">description …</text><text x="32" y="320" font-size="10">[Repository ↗]</text>
+  <text x="237" y="234">Card</text><text x="442" y="234">Card</text>
+  <text x="32" y="376">More cards (3-column grid)</text>
+  <rect x="20" y="414" width="600" height="34" fill="#eee" stroke="#666"/>
+  <text x="32" y="436">Footer: © year · GitHub · privacy statement link · language links</text>
+</svg>

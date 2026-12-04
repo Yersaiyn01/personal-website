@@ -1,0 +1,55 @@
+classDiagram
+    direction LR
+    class ContentFile {
+      <<JSON: content/en|ru|kk.json>>
+      +site: name, email, github
+      +ui: nav, buttons, form messages
+      +pages: home, education, learning, activities, plans, contact
+    }
+    class BuildScript {
+      <<src/build.mjs>>
+      +loadContent(lang)
+      +renderPage(lang, pageId)
+      +writeDist()
+    }
+    class Templates {
+      <<src/templates.mjs>>
+      +layout(ctx, body)
+      +header(ctx) languageSwitcher(ctx)
+      +sections per page
+      +escapeHtml(text)
+    }
+    class StaticAssets {
+      <<static/>>
+      css/style.css
+      js/main.js
+      img/favicon.svg
+      .htaccess
+    }
+    class MainJs {
+      <<static/js/main.js>>
+      +menuToggle()
+      +rememberLanguage()
+      +validateContactForm()
+      +revealOnScroll()
+    }
+    class Checks {
+      <<tests/check.mjs>>
+      +keyParity()
+      +htmlChecks()
+      +linkCheck()
+      +privacyAndSecretScan()
+      +todoGate()
+    }
+    class Dist {
+      <<dist/ – uploaded to InfinityFree htdocs>>
+      index.html, 404.html
+      kk/*.html ru/*.html en/*.html
+    }
+    ContentFile --> BuildScript : read
+    Templates <-- BuildScript : uses
+    BuildScript --> Dist : generates
+    StaticAssets --> Dist : copied
+    MainJs ..> Dist : included by pages
+    Checks --> Dist : verifies
+    Checks --> ContentFile : verifies

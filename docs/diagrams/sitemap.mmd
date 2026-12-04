@@ -1,0 +1,13 @@
+flowchart TD
+    Root["/ (index.html)<br/>language redirect + chooser"] --> KK["/kk/"]
+    Root --> RU["/ru/"]
+    Root --> EN["/en/"]
+    subgraph Each language folder
+      H[index.html<br/>Home] --> E[education.html<br/>Education]
+      H --> L[learning.html<br/>Learning portfolio]
+      H --> A[activities.html<br/>Activities]
+      H --> P[plans.html<br/>Plans]
+      H --> C[contact.html<br/>Contact + privacy]
+    end
+    EN --> H
+    NF["/404.html<br/>trilingual error page"]
