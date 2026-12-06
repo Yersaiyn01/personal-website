@@ -87,13 +87,15 @@ Raw output of the runs is in `docs/test-runs/` (run 1 with the AT-19 failure; ru
 | DT-05 | `https://<subdomain>/xyz` shows the 404 page | **Pass**: `/en/nothing-here.html` → HTTP 404 with the trilingual page |
 | DT-06 | Mobile layout on a real phone; contact form opens the mail app | Mobile emulation 375 px: **Pass** (`screenshots/live-mobile-kk-learning.png`). Real phone + mail app: **to be done by the student** |
 
-## 5. User testing (UT) — with at least one other person
+## 5. User testing (UT) — optional, not required by the brief
+
+Status: **not executed before submission** (planned as the next improvement, see `08-launch.md`). The protocol is kept so it can be run without changes.
 
 Protocol (10 minutes, on the participant's own phone): ask them to (1) find which university and year the student is in, (2) switch to their preferred language on the Learning page, (3) open one project repository, (4) try to send a message with a wrong e-mail, then correct it. Observe silently; write down where they hesitate.
 
 | Participant (first name or "Participant 1") | Device | Task results | Problems seen | Fix made |
 |---|---|---|---|---|
-| | | | | |
+| — | — | not executed | — | — |
 
 ## 6. Defects found and corrected
 
