@@ -15,7 +15,7 @@
 | Item | Value |
 |---|---|
 | Public URL | https://yersaiyn01.gamer.free |
-| Final commit | the commit tagged `v1.0` (`git rev-parse --short v1.0`) |
+| Final commit | the commit tagged `v1.0` (`git rev-parse --short "v1.0^{commit}"` = `1a0e849`) |
 | Release tag | `v1.0` |
 | Launch date | 6 December 2026 |
 | Screenshots of live site | `docs/screenshots/live-desktop-en-home.png`, `docs/screenshots/live-mobile-kk-learning.png` |
