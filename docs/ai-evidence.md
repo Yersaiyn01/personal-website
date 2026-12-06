@@ -401,5 +401,13 @@ Docs: FR-02, AC-04, privacy table (city public; school name and years omitted), 
 Release tag v1.2 pushed; student told to re-upload kk/ru/en index.html and education.html.
 ```
 
-**Evaluation:** The agent did not guess the graduation year from the 2024 KBTU intake and did not invent a school name. It published only the city I gave. This meets the brief's requirement and keeps the data I did not want to share private.
+**Follow-up prompt (student, same day):**
+
+```text
+N1 гимназия
+```
+
+**Response:** entry title changed to "Gymnasium No. 1, Kyzylorda" / "Гимназия № 1, Кызылорда" / "№ 1 гимназия, Қызылорда"; privacy table and FR-02/AC-04 updated; `npm run test:release` 20/20; release tag v1.3.
+
+**Evaluation:** The agent did not guess the graduation year from the 2024 KBTU intake, and it did not make up a school name while I had not given one. When I sent the name, it was added in all three languages. The years stay unpublished.
 

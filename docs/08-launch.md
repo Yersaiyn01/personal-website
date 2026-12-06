@@ -15,8 +15,8 @@
 | Item | Value |
 |---|---|
 | Public URL | https://yersaiyn01.gamer.free |
-| Final commit | the commit tagged `v1.2` (hash in `04_Demo.txt`) |
-| Release tag | `v1.2` (final submission; `v1.0`, `v1.1` = earlier releases) |
+| Final commit | the commit tagged `v1.3` (hash in `04_Demo.txt`) |
+| Release tag | `v1.3` (final submission; `v1.0`–`v1.2` = earlier releases) |
 | Launch date | 6 December 2026 |
 | Screenshots of live site | `docs/screenshots/live-desktop-en-home.png`, `docs/screenshots/live-mobile-kk-learning.png` |
 
@@ -39,7 +39,7 @@
 
 **What I verified.** Automated checks found a real accessibility defect (gold labels at 3.49:1 contrast, below the WCAG minimum), and browser testing found a layout defect at 1024 pixels caused by longer Kazakh labels. An independent review agent found twelve issues; I reproduced them, accepted nine, corrected one, rejected HSTS with a reason and kept one as a known gap. After deployment I tested the live site at https://yersaiyn01.gamer.free: all eighteen pages and assets load over HTTPS, HTTP redirects to HTTPS, Kazakh letters display correctly, unknown addresses return the 404 page and the security headers are present.
 
-**Remaining limitations.** The free hosting blocks simple command-line requests and its control panel was unreachable for hours on several mornings, so deployment depended on the online File Manager. The Kazakh text was drafted by the AI and should be proofread by a native speaker. Safari on iPhone and testing with another person were not completed before submission. The high school is shown by city only, because I chose not to publish its name.
+**Remaining limitations.** The free hosting blocks simple command-line requests and its control panel was unreachable for hours on several mornings, so deployment depended on the online File Manager. The Kazakh text was drafted by the AI and should be proofread by a native speaker. Safari on iPhone and testing with another person were not completed before submission. The high school is shown without years.
 
 **Next improvement.** I would run a short usability test with classmates on their phones, and add automated browser tests that click through all three languages after every deployment, so the checks I did by hand are repeated automatically.
 
