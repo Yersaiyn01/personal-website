@@ -13,7 +13,7 @@ Test levels:
 | AC-01 | FR-01, US-01 | MT-01, AT-04, DT-01 | Pass (local and live) |
 | AC-02 | FR-07, US-02 | AT-09, MT-03 | Pass |
 | AC-03 | FR-08, US-02 | MT-04 | Pass |
-| AC-04 | FR-02, US-03 | AT-04, MT-02 | Pass (major filled 6 Dec; high school omitted by the student, FR-02 changed) |
+| AC-04 | FR-02, US-03 | AT-04, MT-02 | Pass (major and high school city filled 6 Dec 2026) |
 | AC-05 | FR-03, US-03 | AT-04, MT-02 | Pass |
 | AC-06 | FR-03, US-04 | AT-11, AT-10 | Pass |
 | AC-07 | FR-09, US-05 | AT-12, MT-06 | Pass |

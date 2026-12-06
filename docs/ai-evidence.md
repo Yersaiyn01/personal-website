@@ -369,3 +369,37 @@ DT tests, user test and reflection remain for the student.
 ```
 
 **Evaluation:** The agent did not invent an olympiad, a club or a school. Where the answer was "нет" or empty, it either removed the block or filled it with facts that can be checked on GitHub. The plans are the weakest part: they are an AI draft based on facts, not my own words, so I checked and edited them before release. The release gate caught two real problems in the agent's own edit: an untranslated title, and a school entry that was not removed.
+
+---
+
+## E-8 · Content (high school)
+
+**Date:** 6 Dec 2026 · **Tool:** Claude Code (desktop app) · **Model:** Claude Opus 5.5
+
+**Context:** the agent pointed out that the brief requires the previous high school ("Education: KBTU, major, and previous high school") and asked for name, city and years.
+
+**Exact prompt (student):**
+
+```text
+name: Maralbekuly Yersaiyn 
+city: Kyzylorda
+years:
+```
+
+**Complete response (agent actions and final message):**
+
+```text
+Noticed that "name" was the student's own name, not the school's; years were empty.
+Added an Education timeline entry without inventing the missing data:
+  en: "Before KBTU" / "High school, Kyzylorda" / City: Kyzylorda, Kazakhstan
+  ru: "До КБТУ" / "Школа, Кызылорда" / Город: Кызылорда, Казахстан
+  kk: "ҚБТУ-ға дейін" / "Мектеп, Қызылорда" / Қала: Қызылорда, Қазақстан
+Updated Education description/lead and the Home highlight in all three languages.
+$ npm run test:release -> 20/20 checks passed (release mode)
+Browser: /kk/education.html shows the new entry.
+Docs: FR-02, AC-04, privacy table (city public; school name and years omitted), reflection.
+Release tag v1.2 pushed; student told to re-upload kk/ru/en index.html and education.html.
+```
+
+**Evaluation:** The agent did not guess the graduation year from the 2024 KBTU intake and did not invent a school name. It published only the city I gave. This meets the brief's requirement and keeps the data I did not want to share private.
+

@@ -34,7 +34,8 @@ All visible text is stored in `content/en.json`, `content/ru.json` and `content/
 |---|---|---|
 | Full name (Latin spelling) | Public | Needed for a personal/professional site |
 | University (KBTU), major, year of study, intake year | Public | Required by the brief, not sensitive |
-| Previous high school (name and city) | Omitted | Student chose not to publish it (data minimisation) |
+| Previous high school: city (Kyzylorda) | Public | Required by the brief |
+| Previous high school: name and years | Omitted | Student chose not to publish them (data minimisation) |
 | Subjects and short descriptions of coursework | Public | Required; describes what was done, not results |
 | **Grades / GPA** | Omitted | Forbidden by the brief |
 | **Student ID (e.g. as used in file names)** | Omitted | Private identifier; the InfinityFree subdomain must not contain it either |

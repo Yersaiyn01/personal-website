@@ -41,7 +41,7 @@
       ],
       "highlightsTitle": "Where to start",
       "highlights": [
-        { "title": "Education", "text": "KBTU and my major.", "page": "education" },
+        { "title": "Education", "text": "KBTU, my major and my school.", "page": "education" },
         { "title": "Learning portfolio", "text": "Subjects I study and projects with code.", "page": "learning" },
         { "title": "Activities", "text": "Interests, achievements and life outside classes.", "page": "activities" },
         { "title": "Plans", "text": "What I want to learn and build next.", "page": "plans" }
@@ -49,10 +49,10 @@
     },
     "education": {
       "title": "Education — Yersaiyn Maralbekuly",
-      "description": "Education of Yersaiyn Maralbekuly: Kazakh-British Technical University (KBTU), Information Systems.",
+      "description": "Education of Yersaiyn Maralbekuly: Kazakh-British Technical University (KBTU), Information Systems, and high school in Kyzylorda.",
       "eyebrow": "Education",
       "h1": "Where I study",
-      "lead": "Where I study and what my programme is.",
+      "lead": "From school in Kyzylorda to a technical university in Almaty.",
       "timeline": [
         {
           "period": "2024 — 2028 (expected)",
@@ -60,6 +60,13 @@
           "items": [
             { "label": "Major", "value": "Information Systems" },
             { "label": "Year of study", "value": "3rd year (5th semester, autumn 2026)" }
+          ]
+        },
+        {
+          "period": "Before KBTU",
+          "title": "High school, Kyzylorda",
+          "items": [
+            { "label": "City", "value": "Kyzylorda, Kazakhstan" }
           ]
         }
       ]

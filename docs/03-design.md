@@ -8,7 +8,7 @@ Source: `docs/diagrams/sitemap.mmd` (Mermaid).
 /                 root: chooses the language (saved choice → browser language → English)
 ├── kk/  ru/  en/ the same six pages in each language
 │   ├── index.html        Home
-│   ├── education.html    Education (KBTU, major, year of study)
+│   ├── education.html    Education (KBTU, major, high school)
 │   ├── learning.html     Learning portfolio (subjects + projects)
 │   ├── activities.html   Interests, achievements, extracurricular
 │   ├── plans.html        Future study and career plans

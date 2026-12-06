@@ -51,7 +51,7 @@ Version: 1.0 · Baseline date: 4 December 2026 · Deadline: 6 December 2026 23:5
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-01 | The home page shows the student's name, a short introduction and a clearly visible language selector. | Must |
-| FR-02 | The Education page shows the university (KBTU), the major and year of study. The previous high school is optional (*changed 6 Dec 2026*: the student chose not to publish it). | Must |
+| FR-02 | The Education page shows the university (KBTU), the major and year of study, and the previous high school (city; the student chose not to publish the school name). | Must |
 | FR-03 | The Learning portfolio page lists completed or current subjects with accurate one-sentence descriptions, and public projects with technologies and safe links. | Must |
 | FR-04 | The Activities page shows hobbies/interests, achievements and extracurricular activities. | Must |
 | FR-05 | The Plans page describes future study and career plans. | Must |
@@ -86,7 +86,7 @@ Version: 1.0 · Baseline date: 4 December 2026 · Deadline: 6 December 2026 23:5
 - AC-03: *Given* I chose English earlier, *when* I open the site root again, *then* I am taken to the English home page.
 
 **US-03 (FR-02, FR-03).** As a teacher, I want to see the education and subjects with accurate descriptions, so that I can verify the required content.
-- AC-04: *Given* I open Education, *when* I read it, *then* I see KBTU, the major (Information Systems) and the year of study.
+- AC-04: *Given* I open Education, *when* I read it, *then* I see KBTU, the major (Information Systems), the year of study and the previous high school (Kyzylorda).
 - AC-05: *Given* I open Learning portfolio, *when* I read a subject card, *then* it has a name, semester and a description of what was actually done.
 
 **US-04 (FR-03).** As a team lead, I want to open public project repositories, so that I can judge code quality.
