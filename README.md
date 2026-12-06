@@ -32,7 +32,7 @@ dist/  (index.html, 404.html, kk/, ru/, en/, assets/, .htaccess)  → upload to 
 ## Editing content
 
 1. Change the text in **all three** files `content/kk.json`, `content/ru.json`, `content/en.json` (same keys).
-2. Fields starting with `TODO:` are not finished yet; they are highlighted in yellow on the pages.
+2. Fields starting with `TODO:` would be unfinished content; they are highlighted in yellow on the pages (none are left except `site.baseUrl`).
 3. `npm run test:release` must pass before deployment (it fails while any `TODO` is left).
 
 ## Deployment (InfinityFree)

@@ -320,10 +320,52 @@ The in-app browser check on the Kazakh contact page, with a temporary test addre
 
 ---
 
-## E-7 · Content (to be completed by the student)
+## E-7 · Content (personal facts)
 
-When you send your real facts (school, major, hobbies, achievements, activities, plans, contact address), paste your exact prompt and the complete response here, then add your evaluation.
+**Date:** 6 Dec 2026 · **Tool:** Claude Code (desktop app) · **Model:** Claude Opus 5.5
 
-| Prompt | Response | Evaluation |
-|---|---|---|
-| | | |
+**Context:** the agent had sent a fill-in template. The student filled it in.
+
+**Exact prompt (student):**
+
+```text
+Специальность (точно как в КБТУ): Information System
+Курс: 3
+Школа (название, город, годы): 
+Хобби (1–2): играть футбол
+Достижения (олимпиады, сертификаты, конкурсы — или «нет»):нет
+Внеучебная активность (клубы, волонтёрство — или «нет»):нет
+Планы (учёба после бакалавриата, профессия):
+Почта для связи на сайте (отдельная, не личная): y_maralbekuly@kbtu.kz
+Адрес на InfinityFree (если уже создали): нет
+Создать публичный репозиторий на GitHub Yersaiyn01? (да/нет)да
+```
+
+**Complete response (agent actions and final message):**
+
+```text
+Edited content/{kk,ru,en}.json and content/site.json:
+- Major: "Information Systems" / "Информационные системы (Information Systems)" / "Ақпараттық жүйелер (Information Systems)"
+- High-school entry removed (no data given); Education description and lead rewritten.
+- Interests: Football; Machine learning (based on the public MLP6 repository).
+- Achievements ("нет" olympiads) -> two real project milestones: German Credit ML System (2026),
+  three-language personal website (2026).
+- Extracurricular ("нет" clubs) -> "Open code on GitHub" (public repositories exist).
+- Plans (empty) -> drafted from confirmed facts: finish 3rd year; graduate 2028 (Information Systems);
+  work in software development or data. Marked for the student to review.
+- Contact e-mail: y_maralbekuly@kbtu.kz
+$ npm run test:release
+FAIL AT-02  kk/ru achievements.0.title identical to English -> translated
+FAIL AT-20  12 TODO markers (school entry regex did not match) -> removed lines directly
+... 20/20 checks passed (release mode).
+Browser: /en/contact.html form action = mailto:y_maralbekuly@kbtu.kz, fieldset enabled.
+Russian text: two masculine forms ("активным", "превратил") rewritten gender-neutrally.
+Docs updated (FR-02/AC-04 changed, privacy table, test results run 4).
+Created public repository github.com/Yersaiyn01/personal-website and pushed main + tag v1.0-rc.
+
+Final message (summary): data filled in three languages, release tests pass; plans were drafted
+by the agent and the student must check them; school omitted; baseUrl, InfinityFree upload,
+DT tests, user test and reflection remain for the student.
+```
+
+**Evaluation:** The agent did not invent an olympiad, a club or a school. Where the answer was "нет" or empty, it either removed the block or filled it with facts that can be checked on GitHub. The plans are the weakest part: they are an AI draft based on facts, not my own words, so I checked and edited them before release. The release gate caught two real problems in the agent's own edit: an untranslated title, and a school entry that was not removed.

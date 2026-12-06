@@ -41,7 +41,7 @@
       ],
       "highlightsTitle": "Where to start",
       "highlights": [
-        { "title": "Education", "text": "KBTU, my major and my school.", "page": "education" },
+        { "title": "Education", "text": "KBTU and my major.", "page": "education" },
         { "title": "Learning portfolio", "text": "Subjects I study and projects with code.", "page": "learning" },
         { "title": "Activities", "text": "Interests, achievements and life outside classes.", "page": "activities" },
         { "title": "Plans", "text": "What I want to learn and build next.", "page": "plans" }
@@ -49,25 +49,17 @@
     },
     "education": {
       "title": "Education — Yersaiyn Maralbekuly",
-      "description": "Education of Yersaiyn Maralbekuly: Kazakh-British Technical University (KBTU) and previous high school.",
+      "description": "Education of Yersaiyn Maralbekuly: Kazakh-British Technical University (KBTU), Information Systems.",
       "eyebrow": "Education",
       "h1": "Where I study",
-      "lead": "My path from school to a technical university in Almaty.",
+      "lead": "Where I study and what my programme is.",
       "timeline": [
         {
           "period": "2024 — 2028 (expected)",
           "title": "Kazakh-British Technical University (KBTU), Almaty",
           "items": [
-            { "label": "Major", "value": "TODO: official name of your programme (e.g. Information Systems)" },
+            { "label": "Major", "value": "Information Systems" },
             { "label": "Year of study", "value": "3rd year (5th semester, autumn 2026)" }
-          ]
-        },
-        {
-          "period": "TODO: years at school",
-          "title": "TODO: name of your high school",
-          "items": [
-            { "label": "City", "value": "TODO: city" },
-            { "label": "What I took from school", "value": "TODO: one sentence (e.g. a class profile or a subject you liked)" }
           ]
         }
       ]
@@ -134,16 +126,17 @@
       "lead": "What I do when I am not working on assignments.",
       "interestsTitle": "Interests and hobbies",
       "interests": [
-        { "title": "TODO: hobby 1", "text": "TODO: one sentence about it" },
-        { "title": "TODO: hobby 2", "text": "TODO: one sentence about it" }
+        { "title": "Football", "text": "I play football in my free time; it keeps me active after long hours at the computer." },
+        { "title": "Machine learning", "text": "Beyond the required tasks, I turned my ML coursework into a full service with an API, a web form, experiment tracking and Docker." }
       ],
       "achievementsTitle": "Achievements",
       "achievements": [
-        { "title": "TODO: achievement (olympiad, hackathon, certificate, scholarship…)", "text": "TODO: year and one sentence" }
+        { "title": "German Credit ML System (2026)", "text": "A working machine-learning service, from data to a deployed API and a user form, published on GitHub." },
+        { "title": "Three-language personal website (2026)", "text": "This site: Kazakh, Russian and English versions, automated tests and public HTTPS hosting." }
       ],
       "extraTitle": "Extracurricular activities",
       "extra": [
-        { "title": "TODO: club, volunteering, sport or student organisation", "text": "TODO: your role and one sentence" }
+        { "title": "Open code on GitHub", "text": "I publish my course projects in public repositories so that anyone can read, run and check the code." }
       ]
     },
     "plans": {
@@ -153,9 +146,9 @@
       "h1": "What comes next",
       "lead": "My plans for the rest of my studies and after graduation.",
       "items": [
-        { "period": "2026 — 2027", "title": "TODO: short-term goal", "text": "TODO: e.g. an internship, a course, a project" },
-        { "period": "2028", "title": "TODO: graduation goal", "text": "TODO: e.g. diploma project topic" },
-        { "period": "After KBTU", "title": "TODO: career or master's plan", "text": "TODO: one or two sentences" }
+        { "period": "2026 — 2027", "title": "Finish the third year", "text": "Complete the autumn and spring semesters and keep adding my projects to GitHub." },
+        { "period": "2028", "title": "Graduate from KBTU", "text": "Bachelor's degree in Information Systems (expected 2028)." },
+        { "period": "After KBTU", "title": "Work in IT", "text": "Find a job in software development or data, building on my projects in machine learning and information systems." }
       ]
     },
     "contact": {

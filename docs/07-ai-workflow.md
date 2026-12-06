@@ -20,6 +20,7 @@ No paid subscription was bought for this project.
 | E-4 | Debugging | Agent tested pages in the browser at 1024/390/320 px | Layout and behaviour checks MT-01…MT-13 | Header wrap at 1024 px; cropped headless screenshots | Breakpoint 1100 px; iframe-based screenshots | Screenshots, iframe scan of 54 page/width combinations |
 | E-5 | Review | Structured review prompt to an independent agent (`prompts/04-agentic-review-prompt.md`) | 12 findings | See §4 | See §4 | Each finding reproduced (see §4) |
 | E-6 | Refactoring | Apply accepted findings | Shared `baseHead()`, reused `externalLink()`, narrower test regex, stricter AT-11/12/19 | — | Code + tests + docs | `npm test` 20/20 (run 3) |
+| E-7 | Content | Student filled in the fact template (major, football, no achievements/clubs, empty plans, contact e-mail) | Facts in kk/ru/en; school removed; "нет" sections replaced by verifiable project milestones; plans drafted from facts | AT-02 untranslated title; failed regex left school TODOs; masculine Russian forms | Translated; lines removed; neutral wording | `npm run test:release` 20/20 (run 4) |
 
 Complete prompts and responses: `03_AI_Evidence.pdf` (source `docs/ai-evidence.md`).
 

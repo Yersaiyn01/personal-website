@@ -9,11 +9,10 @@ All visible text is stored in `content/en.json`, `content/ru.json` and `content/
 | All | Navigation labels, buttons, skip link, footer, page titles, meta descriptions | ✓ | ✓ | ✓ | Written for this site | Student |
 | Home | Name, introduction, quick facts | ✓ | ✓ | ✓ | Student; KBTU enrolment (2024 intake) | Student |
 | Education | KBTU, major, year of study | ✓ | ✓ | ✓ | Student's enrolment information | Student |
-| Education | Previous high school | ✓ | ✓ | ✓ | Student (to be confirmed – marked TODO) | Student |
 | Learning | Subjects of autumn 2026 with descriptions | ✓ | ✓ | ✓ | Student's own coursework folders (Software Engineering, Machine Learning, Cyber Security, Information Systems, Abai Studies) | Student |
 | Learning | Projects: German Credit ML system, Smart Campus, Sauda online shop, BI report, this website | ✓ | ✓ | ✓ | Student's repositories `Yersaiyn01/MLP6`, `Yersaiyn01/practice13-smart-campus`, team project README | Student (Sauda: team of five; only the student's own role is described) |
-| Activities | Hobbies, achievements, extracurricular activities | ✓ | ✓ | ✓ | Student (to be confirmed – marked TODO) | Student |
-| Plans | Study and career plans | ✓ | ✓ | ✓ | Student (to be confirmed – marked TODO) | Student |
+| Activities | Hobby (football), interest in ML, project milestones, open-source repositories | ✓ | ✓ | ✓ | Student (6 Dec 2026: hobby = football; no olympiads/clubs, so only real project milestones are listed) | Student |
+| Plans | Study and career plans | ✓ | ✓ | ✓ | Drafted by the AI from confirmed facts (Information Systems, expected graduation 2028, project areas); to be reviewed by the student | Student |
 | Contact | Links, form labels, validation messages, privacy statement | ✓ | ✓ | ✓ | Written for this site | Student |
 | 404 | Error text and links | ✓ | ✓ | ✓ | Written for this site | Student |
 
@@ -35,14 +34,14 @@ All visible text is stored in `content/en.json`, `content/ru.json` and `content/
 |---|---|---|
 | Full name (Latin spelling) | Public | Needed for a personal/professional site |
 | University (KBTU), major, year of study, intake year | Public | Required by the brief, not sensitive |
-| Previous high school (name and city) | Public | Required by the brief; no class, teachers or graduation photos |
+| Previous high school (name and city) | Omitted | Student chose not to publish it (data minimisation) |
 | Subjects and short descriptions of coursework | Public | Required; describes what was done, not results |
 | **Grades / GPA** | Omitted | Forbidden by the brief |
 | **Student ID (e.g. as used in file names)** | Omitted | Private identifier; the InfinityFree subdomain must not contain it either |
 | GitHub username and public repositories | Public | Professional link; only public repositories are linked |
 | Private repositories (e.g. `seminar_1`) | Omitted | Not intended for publication |
 | Teammates' names and their repository | Omitted | No permission obtained from the other four team members; the team project is described without names and without linking a teammate's account |
-| Personal e-mail address | Private | Replaced by a separate public contact address chosen by the student |
+| Personal e-mail address | Private | Replaced by the student's university address `y_maralbekuly@kbtu.kz`, chosen by the student as the public contact |
 | Phone number, home address, date of birth | Omitted | Forbidden / unnecessary |
 | Photos of the student | Omitted | Not needed; avoids misuse of face images |
 | Photos of other people | Omitted | No permission needed because none are published |

@@ -2,7 +2,7 @@ TSIS #01 - Software Engineering - Maralbekuly Yersaiyn
 =======================================================
 
 Public HTTPS URL:     TODO: https://<your-subdomain> (InfinityFree)
-Repository:           TODO: https://github.com/Yersaiyn01/<repository-name>
+Repository:           https://github.com/Yersaiyn01/personal-website
 Final commit:         TODO: output of `git rev-parse --short HEAD` after the last change
 Release tag:          v1.0
 Vibe coding platform: Claude Code (Claude desktop app), model Claude Opus 5.5

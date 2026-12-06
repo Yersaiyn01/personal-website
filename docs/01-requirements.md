@@ -51,7 +51,7 @@ Version: 1.0 · Baseline date: 4 December 2026 · Deadline: 6 December 2026 23:5
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-01 | The home page shows the student's name, a short introduction and a clearly visible language selector. | Must |
-| FR-02 | The Education page shows the university (KBTU), the major and year of study, and the previous high school. | Must |
+| FR-02 | The Education page shows the university (KBTU), the major and year of study. The previous high school is optional (*changed 6 Dec 2026*: the student chose not to publish it). | Must |
 | FR-03 | The Learning portfolio page lists completed or current subjects with accurate one-sentence descriptions, and public projects with technologies and safe links. | Must |
 | FR-04 | The Activities page shows hobbies/interests, achievements and extracurricular activities. | Must |
 | FR-05 | The Plans page describes future study and career plans. | Must |
@@ -86,7 +86,7 @@ Version: 1.0 · Baseline date: 4 December 2026 · Deadline: 6 December 2026 23:5
 - AC-03: *Given* I chose English earlier, *when* I open the site root again, *then* I am taken to the English home page.
 
 **US-03 (FR-02, FR-03).** As a teacher, I want to see the education and subjects with accurate descriptions, so that I can verify the required content.
-- AC-04: *Given* I open Education, *when* I read it, *then* I see KBTU, the major, the year of study and the previous high school.
+- AC-04: *Given* I open Education, *when* I read it, *then* I see KBTU, the major (Information Systems) and the year of study.
 - AC-05: *Given* I open Learning portfolio, *when* I read a subject card, *then* it has a name, semester and a description of what was actually done.
 
 **US-04 (FR-03).** As a team lead, I want to open public project repositories, so that I can judge code quality.
@@ -112,13 +112,13 @@ Version: 1.0 · Baseline date: 4 December 2026 · Deadline: 6 December 2026 23:5
 |---|---|---|---|---|
 | 1 | Content model (one JSON per language) and build script | NFR-07, FR-07 | 1 | Done |
 | 2 | Page layout, navigation, language switcher | FR-01, FR-07, FR-10, FR-12 | 1 | Done |
-| 3 | Content of the six pages in EN, then RU and KK | FR-01…FR-06 | 1 | Done (personal facts marked TODO until confirmed) |
+| 3 | Content of the six pages in EN, then RU and KK | FR-01…FR-06 | 1 | Done (personal facts marked TODO until confirmed; filled in iteration 2) |
 | 4 | Contact form with localized validation (mailto) | FR-09, US-05 | 1 | Done |
 | 5 | Automated checks (`npm test`) | NFR-03, NFR-07 | 1 | Done |
 | 6 | 404 page, `.htaccess` (HTTPS, headers) | FR-11, NFR-05 | 2 | Done |
 | 7 | Remembered language and root redirect | FR-08 | 2 | Done |
 | 8 | Agentic code review and fixes | T7 | 2 | Done |
-| 9 | Fill confirmed personal facts, translate, remove TODOs | FR-02, FR-04, FR-05 | 2 | Waiting for the student |
+| 9 | Fill confirmed personal facts, translate, remove TODOs | FR-02, FR-04, FR-05 | 2 | Done (6 Dec 2026; `test:release` 20/20) |
 | 10 | Deploy to InfinityFree, deployed-site tests, screenshots | T8 | 2 | Waiting for the student's hosting account |
 | 11 | Optional extra language (e.g. Turkish) | — | Backlog | Not planned |
 

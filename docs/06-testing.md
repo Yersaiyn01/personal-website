@@ -13,11 +13,11 @@ Test levels:
 | AC-01 | FR-01, US-01 | MT-01, AT-04, DT-01 | Pass (local); DT pending |
 | AC-02 | FR-07, US-02 | AT-09, MT-03 | Pass |
 | AC-03 | FR-08, US-02 | MT-04 | Pass |
-| AC-04 | FR-02, US-03 | AT-04, MT-02 | Partial – structure passes; school/major are TODO until confirmed |
+| AC-04 | FR-02, US-03 | AT-04, MT-02 | Pass (major filled 6 Dec; high school omitted by the student, FR-02 changed) |
 | AC-05 | FR-03, US-03 | AT-04, MT-02 | Pass |
 | AC-06 | FR-03, US-04 | AT-11, AT-10 | Pass |
 | AC-07 | FR-09, US-05 | AT-12, MT-06 | Pass |
-| AC-08 | FR-09, NFR-04, US-05 | AT-12, MT-07 | Pass (local, contact e-mail still TODO) |
+| AC-08 | FR-09, NFR-04, US-05 | AT-12, MT-07 | Pass (local; contact address `y_maralbekuly@kbtu.kz`, `action="mailto:…"` verified in browser) |
 | AC-09 | FR-12, NFR-01, US-06 | MT-05, MT-08 | Pass |
 | AC-10 | NFR-03, US-06 | AT-07, MT-09 | Pass |
 | AC-11 | FR-11, US-07 | AT-14, MT-10, DT-05 | Pass (local); DT pending |
@@ -28,7 +28,7 @@ Test levels:
 | — | NFR-06 performance | AT-18 | Pass – 138 KB for all 20 pages + assets; no third-party requests |
 | — | NFR-07 maintainability | AT-01, AT-02 | Pass |
 | — | NFR-08 i18n/UTF-8 | AT-03, AT-05, DT-03 | Pass (local); DT pending |
-| — | Release gate (no TODO) | AT-20 `--release` | **Fails until the student fills in personal facts** |
+| — | Release gate (no TODO) | AT-20 `--release` | Pass (run 4, 6 Dec 2026: 20/20 in release mode) |
 
 ## 2. Automated checks (AT) — `npm test`
 
@@ -53,9 +53,9 @@ Test levels:
 | AT-17 | No `innerHTML`/`eval`/`document.write` in JS | Pass |
 | AT-18 | Size budget and no third-party resources | Pass |
 | AT-19 | Colour contrast: text ≥ 4.5:1, field borders ≥ 3:1 (light + dark) | **Failed in run 1** (gold 3.49:1) → fixed → Pass |
-| AT-20 | TODO gate (`--release`) | Warning: 60 TODO markers |
+| AT-20 | TODO gate (`--release`) | Pass in release mode (run 4); only `site.baseUrl` waits for the hosting address and is not shown on pages |
 
-Raw output of the runs is in `docs/test-runs/` (run 1 with the AT-19 failure; run 3 after the review fixes, 20/20).
+Raw output of the runs is in `docs/test-runs/` (run 1 with the AT-19 failure; run 3 after the review fixes, 20/20; run 4 in release mode after the personal facts were filled in).
 
 ## 3. Manual / browser tests (MT) — executed 4 Dec 2026, local server, Chrome
 
