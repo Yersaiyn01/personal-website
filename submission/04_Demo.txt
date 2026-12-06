@@ -3,7 +3,7 @@ TSIS #01 - Software Engineering - Maralbekuly Yersaiyn
 
 Public HTTPS URL:     https://yersaiyn01.gamer.free (InfinityFree)
 Repository:           https://github.com/Yersaiyn01/personal-website
-Final commit:         7e3a463 (tag v1.1)
+Final commit:         3a40840 (tag v1.2)
 Release tag:          v1.2
 Vibe coding platform: Claude Code (Claude desktop app), model Claude Opus 5.5
 Launch date:          6 December 2026
