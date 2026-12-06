@@ -15,10 +15,10 @@
 | Item | Value |
 |---|---|
 | Public URL | https://yersaiyn01.gamer.free |
-| Final commit | TODO: `git rev-parse --short HEAD` after the last change |
+| Final commit | the commit tagged `v1.0` (`git rev-parse --short v1.0`) |
 | Release tag | `v1.0` |
 | Launch date | 6 December 2026 |
-| Screenshots of live site | TODO: `docs/screenshots/live-*.png` (desktop + mobile, kk/ru/en) |
+| Screenshots of live site | `docs/screenshots/live-desktop-en-home.png`, `docs/screenshots/live-mobile-kk-learning.png` |
 
 ## 3. Hosting limitations
 
@@ -26,6 +26,8 @@
 - InfinityFree runs a browser check for some visitors (a short "checking your browser" step) — automated tools and some link previews may not see the page content.
 - If the security layer conflicts with the Content-Security-Policy header, the CSP line must be removed from `.htaccess` (record here if this happens).
 - No server-side logs available to the site owner on the free plan.
+- 3–6 Dec 2026: InfinityFree reported its control panel (cpanel.infinityfree.com) unreachable for several hours each morning (status page incident of 3 Dec). The upload was done through the online File Manager from the client area, which was not affected. Plain `curl` requests get an empty reply from the hosting security layer, so the deployed-site tests were run in a real browser.
+- CSP did not conflict with the security layer: the site loads with the header present (DT-04).
 
 ## 4. Reflection (draft — 400–600 words; rewrite in your own voice before submission)
 

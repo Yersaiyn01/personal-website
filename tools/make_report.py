@@ -116,7 +116,10 @@ def report() -> str:
     gallery += "</div>"
     add("06-testing.md", gallery)
     add("07-ai-workflow.md")
-    add("08-launch.md")
+    live = '<h2>Live site (https://yersaiyn01.gamer.free, 6 Dec 2026)</h2><div class="shots">'
+    live += img_tag(shots / "live-desktop-en-home.png", "live-desktop-en-home")
+    live += img_tag(shots / "live-mobile-kk-learning.png", "live-mobile-kk-learning", "m") + "</div>"
+    add("08-launch.md", live)
 
     body = "\n".join(parts)
     body = body.replace("<h1>", '<h1 class="first">', 1)

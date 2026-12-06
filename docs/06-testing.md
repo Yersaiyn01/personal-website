@@ -10,7 +10,7 @@ Test levels:
 
 | AC | Requirement(s) | Test(s) | Result |
 |---|---|---|---|
-| AC-01 | FR-01, US-01 | MT-01, AT-04, DT-01 | Pass (local); DT pending |
+| AC-01 | FR-01, US-01 | MT-01, AT-04, DT-01 | Pass (local and live) |
 | AC-02 | FR-07, US-02 | AT-09, MT-03 | Pass |
 | AC-03 | FR-08, US-02 | MT-04 | Pass |
 | AC-04 | FR-02, US-03 | AT-04, MT-02 | Pass (major filled 6 Dec; high school omitted by the student, FR-02 changed) |
@@ -20,14 +20,14 @@ Test levels:
 | AC-08 | FR-09, NFR-04, US-05 | AT-12, MT-07 | Pass (local; contact address `y_maralbekuly@kbtu.kz`, `action="mailto:…"` verified in browser) |
 | AC-09 | FR-12, NFR-01, US-06 | MT-05, MT-08 | Pass |
 | AC-10 | NFR-03, US-06 | AT-07, MT-09 | Pass |
-| AC-11 | FR-11, US-07 | AT-14, MT-10, DT-05 | Pass (local); DT pending |
+| AC-11 | FR-11, US-07 | AT-14, MT-10, DT-05 | Pass (local and live) |
 | AC-12 | FR-06, NFR-04, US-08 | AT-13 | Pass |
 | — | FR-10 navigation | AT-08 | Pass |
 | — | NFR-02 usability (≤ 2 clicks) | AT-08 (every page links to every page = 1 click) | Pass |
-| — | NFR-05 security | AT-11, AT-15, AT-16, AT-17, MT-07, MT-11, DT-02 | Pass (local); DT pending |
+| — | NFR-05 security | AT-11, AT-15, AT-16, AT-17, MT-07, MT-11, DT-02 | Pass (local and live) |
 | — | NFR-06 performance | AT-18 | Pass – 138 KB for all 20 pages + assets; no third-party requests |
 | — | NFR-07 maintainability | AT-01, AT-02 | Pass |
-| — | NFR-08 i18n/UTF-8 | AT-03, AT-05, DT-03 | Pass (local); DT pending |
+| — | NFR-08 i18n/UTF-8 | AT-03, AT-05, DT-03 | Pass (local and live) |
 | — | Release gate (no TODO) | AT-20 `--release` | Pass (run 4, 6 Dec 2026: 20/20 in release mode) |
 
 ## 2. Automated checks (AT) — `npm test`
@@ -80,12 +80,12 @@ Raw output of the runs is in `docs/test-runs/` (run 1 with the AT-19 failure; ru
 
 | ID | Check | Result |
 |---|---|---|
-| DT-01 | `https://<subdomain>/` opens with a valid certificate and redirects to a language | |
-| DT-02 | `http://<subdomain>/` redirects to HTTPS | |
-| DT-03 | Kazakh letters ә ғ қ ң ө ұ ү һ і display correctly on every kk page | |
-| DT-04 | Every navigation path and asset loads (no 404 in DevTools → Network), in all 3 languages | |
-| DT-05 | `https://<subdomain>/xyz` shows the 404 page | |
-| DT-06 | Mobile layout on a real phone; contact form opens the mail app | |
+| DT-01 | `https://<subdomain>/` opens with a valid certificate and redirects to a language | **Pass** (6 Dec 2026): `https://yersaiyn01.gamer.free/` → `/ru/index.html` (browser language), no certificate warning |
+| DT-02 | `http://<subdomain>/` redirects to HTTPS | **Pass**: `http://…/kk/education.html` → `https://…/kk/education.html` |
+| DT-03 | Kazakh letters ә ғ қ ң ө ұ ү һ і display correctly on every kk page | **Pass**: 6/6 kk pages contain the letters, served as `text/html; charset=utf-8`; mobile screenshot |
+| DT-04 | Every navigation path and asset loads (no 404 in DevTools → Network), in all 3 languages | **Pass**: 18/18 pages 200 with correct `lang`; CSS, JS, favicon 200; security headers (CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy) present; switcher on `/ru/learning.html` links to `../kk/learning.html` |
+| DT-05 | `https://<subdomain>/xyz` shows the 404 page | **Pass**: `/en/nothing-here.html` → HTTP 404 with the trilingual page |
+| DT-06 | Mobile layout on a real phone; contact form opens the mail app | Mobile emulation 375 px: **Pass** (`screenshots/live-mobile-kk-learning.png`). Real phone + mail app: **to be done by the student** |
 
 ## 5. User testing (UT) — with at least one other person
 
