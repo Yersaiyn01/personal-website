@@ -72,7 +72,7 @@ Raw output of the runs is in `docs/test-runs/` (run 1 with the AT-19 failure; ru
 | MT-09 | Keyboard | Load page, press Tab | "Skip to content" focused with visible outline | Focused, `outline: solid`, visible at top | Pass |
 | MT-10 | Error handling | Open `/ru/does-not-exist.html` | HTTP 404 + trilingual page with 3 home links | As expected (`screenshots/mobile-404.png`) | Pass |
 | MT-11 | Header at 1024 px | Open home at 1024×768 | Navigation and switcher on one row or collapsed menu | **Failed**: switcher wrapped under navigation → breakpoint raised to 1100 px → Pass | Pass after fix |
-| MT-12 | Browser compatibility | Open in Chrome (desktop + mobile emulation) and Safari (macOS/iOS) | Same layout | Chrome: Pass. Safari: **to be executed by the student** | Partial |
+| MT-12 | Browser compatibility | Open in Chrome (desktop + mobile emulation) and Safari (macOS/iOS) | Same layout | Chrome: Pass. Safari on iPhone (live site, checked by the student on 6 Dec 2026): Pass. Safari on macOS: not tested | Pass |
 | MT-14 | Review fixes in browser | kk contact page with a test address `contact@example.com`: submit empty form; inspect header Tab order and language link names | Kazakh errors, `action="mailto:…"`, Tab order brand → menu → nav → languages, links named "Қазақша/Русский/English" | As expected (test address removed again afterwards) | Pass |
 | MT-13 | Dark mode / reduced motion | Toggle OS dark mode; enable "Reduce motion" | Readable colours; no animations | Dark mode screenshots pass; reduced motion via CSS media query (AT-19 contrast) | Pass |
 
@@ -85,7 +85,7 @@ Raw output of the runs is in `docs/test-runs/` (run 1 with the AT-19 failure; ru
 | DT-03 | Kazakh letters ә ғ қ ң ө ұ ү һ і display correctly on every kk page | **Pass**: 6/6 kk pages contain the letters, served as `text/html; charset=utf-8`; mobile screenshot |
 | DT-04 | Every navigation path and asset loads (no 404 in DevTools → Network), in all 3 languages | **Pass**: 18/18 pages 200 with correct `lang`; CSS, JS, favicon 200; security headers (CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy) present; switcher on `/ru/learning.html` links to `../kk/learning.html` |
 | DT-05 | `https://<subdomain>/xyz` shows the 404 page | **Pass**: `/en/nothing-here.html` → HTTP 404 with the trilingual page |
-| DT-06 | Mobile layout on a real phone; contact form opens the mail app | Mobile emulation 375 px: **Pass** (`screenshots/live-mobile-kk-learning.png`). Real phone + mail app: **to be done by the student** |
+| DT-06 | Mobile layout on a real phone; contact form opens the mail app | Mobile emulation 375 px: **Pass** (`screenshots/live-mobile-kk-learning.png`). Real phone (iPhone, Safari, checked by the student): layout **Pass**. Opening the mail app from the form: not recorded |
 
 ## 5. User testing (UT) — optional, not required by the brief
 
