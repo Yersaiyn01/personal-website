@@ -14,10 +14,10 @@
 
 | Item | Value |
 |---|---|
-| Public URL | TODO: https://… |
+| Public URL | https://yersaiyn01.gamer.free |
 | Final commit | TODO: `git rev-parse --short HEAD` after the last change |
 | Release tag | `v1.0` |
-| Launch date | TODO |
+| Launch date | 6 December 2026 |
 | Screenshots of live site | TODO: `docs/screenshots/live-*.png` (desktop + mobile, kk/ru/en) |
 
 ## 3. Hosting limitations
